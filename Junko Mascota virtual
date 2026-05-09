@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mascota Virtual</title>
+
+<style>
+
+body{
+  background:linear-gradient(180deg,#24133d,#0f0a1d);
+  font-family:Arial;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.container{
+  width:430px;
+  background:#2d1d4b;
+  border-radius:25px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 0 25px rgba(255,255,255,0.1);
+}
+
+.character{
+  width:300px;
+  height:300px;
+  object-fit:cover;
+  border-radius:20px;
+  background:black;
+}
+
+button{
+  margin:5px;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  background:#ff73c5;
+  color:white;
+  font-size:15px;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+.message{
+  margin-top:15px;
+  min-height:25px;
+  font-size:18px;
+}
+
+.stats{
+  margin-top:15px;
+  text-align:left;
+}
+
+.bar{
+  width:100%;
+  height:15px;
+  background:#493a69;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:10px;
+}
+
+.fill{
+  height:100%;
+  background:#7effa9;
+  width:100%;
+  transition:0.4s;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🌸Junko Mascota Virtual 🌸</h1>
+
+<!-- IMAGEN PRINCIPAL -->
+<img 
+id="character"
+class="character"
+src="https://i.pinimg.com/736x/e6/86/fa/e686fa060df69480997fd8d6e8111191.jpg"
+>
+
+<div class="message" id="message">
+Tu mascota está feliz ✨
+</div>
+
+<div class="stats">
+
+❤️ Felicidad
+<div class="bar">
+<div class="fill" id="happyBar"></div>
+</div>
+
+🍔 Hambre
+<div class="bar">
+<div class="fill" id="foodBar"></div>
+</div>
+
+</div>
+
+<br>
+
+<!-- BOTONES -->
+
+<button onclick="feed()">🍕 Dar comida</button>
+
+<button onclick="sleep()">😴 Dormir</button>
+
+<button onclick="dance()">💃 Bailar</button>
+
+<button onclick="angry()">😡 Molestar</button>
+
+<button onclick="happy()">😊 Feliz</button>
+
+</div>
+
+<script>
+
+/*
+========================================
+AQUI PONES TUS IMAGENES
+========================================
+*/
+
+/* 😊 IMAGEN FELIZ */
+const happyImg = "https://www.pngitem.com/pimgs/m/223-2231078_junkoenoshima-junko-enoshima-danganronpa-cute-junko-enoshima-waifu.png";
+
+/* 🍕 IMAGEN COMIENDO */
+const eatImg = "https://i.pinimg.com/736x/48/df/60/48df607fe244484318aed9f9b3acd313.jpg";
+
+/* 😴 IMAGEN DURMIENDO */
+const sleepImg = "https://i.ytimg.com/vi/8ckgZiE9VwU/maxresdefault.jpg";
+
+/* 💃 IMAGEN BAILANDO */
+const danceImg = "https://animesher.com/orig/0/55/556/5563/animesher.com_monobear-enoshima-junko-monokuma-556369.png";
+
+/* 😡 IMAGEN ENOJADA */
+const angryImg = "https://i.pinimg.com/474x/0b/d1/d5/0bd1d5eac940717e39cbafcae8cd1a6a.jpg";
+
+
+
+/*
+========================================
+NO TOCAR
+========================================
+*/
+
+const character = document.getElementById("character");
+
+const message = document.getElementById("message");
+
+const happyBar = document.getElementById("happyBar");
+
+const foodBar = document.getElementById("foodBar");
+
+
+let happiness = 100;
+
+let hunger = 100;
+
+
+/* ACTUALIZAR BARRAS */
+
+function updateBars(){
+
+  happyBar.style.width = happiness + "%";
+
+  foodBar.style.width = hunger + "%";
+}
+
+
+
+/* 😊 FELIZ */
+
+function happy(){
+
+  character.src = happyImg;
+
+  message.innerText = "Tu mascota está feliz ✨";
+
+  happiness += 5;
+
+  if(happiness > 100){
+    happiness = 100;
+  }
+
+  updateBars();
+}
+
+
+
+/* 🍕 COMER */
+
+function feed(){
+
+  character.src = eatImg;
+
+  message.innerText = "Está comiendo 🍔";
+
+  hunger += 20;
+
+  if(hunger > 100){
+    hunger = 100;
+  }
+
+  updateBars();
+}
+
+
+
+/* 😴 DORMIR */
+
+function sleep(){
+
+  character.src = sleepImg;
+
+  message.innerText = "Está durmiendo 😴";
+
+  happiness += 10;
+
+  if(happiness > 100){
+    happiness = 100;
+  }
+
+  updateBars();
+}
+
+
+
+/* 💃 BAILAR */
+
+function dance(){
+
+  character.src = danceImg;
+
+  message.innerText = "Está bailando 💃";
+
+  happiness += 5;
+
+  if(happiness > 100){
+    happiness = 100;
+  }
+
+  updateBars();
+}
+
+
+
+/* 😡 ENOJAR */
+
+function angry(){
+
+  character.src = angryImg;
+
+  message.innerText = "Ahora está enojado 😡";
+
+  happiness -= 15;
+
+  if(happiness < 0){
+    happiness = 0;
+  }
+
+  updateBars();
+}
+
+
+
+/*
+========================================
+SE CANSA SOLA
+========================================
+*/
+
+setInterval(() => {
+
+  hunger -= 2;
+
+  happiness -= 1;
+
+  if(hunger < 0){
+    hunger = 0;
+  }
+
+  if(happiness < 0){
+    happiness = 0;
+  }
+
+  updateBars();
+
+}, 4000);
+
+
+updateBars();
+
+</script>
+
+</body>
+</html>
